@@ -26,6 +26,8 @@ Os testes automatizados estão em `server/analysis.test.js` e executam com `npm 
 A API sincroniza apenas jogos previstos para os próximos sete dias das ligas configuradas. Ainda faltam a recolha histórica automática, estatísticas detalhadas por equipa, apresentação de análises no site e probabilidades verificadas. Não prometer resultados nem lucros.
 
 ## Configuração
-Copiar `.env.example` para `.env` em desenvolvimento e definir os segredos localmente. Nunca colocar chaves ou palavras-passe no GitHub. Em produção, usar variáveis de ambiente protegidas.
+Copiar `.env.example` para `.env` em desenvolvimento e definir os segredos localmente. Nunca colocar chaves ou palavras-passe no GitHub. Em produção, usar variáveis de ambiente protegidas. Para Telegram, definir `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` (por defeito `@RadarDoGoloAO`) no painel seguro do alojamento. Nunca guardar o token no GitHub nem partilhá-lo no chat.
+
+A publicação manual usa `POST /api/admin/telegram/publish` com autenticação Bearer e corpo JSON `{ "text": "mensagem" }`. Esta rota não cria, por si só, um agendamento automático.
 
 Consultar `DEPLOY.md` antes da publicação.
